@@ -32,6 +32,9 @@ router.post('/:id/submit',protect,allow('student'),async(req,res,next)=>{
   res.status(201).json({submission});
  }catch(e){next(e)}
 });
+router.get('/mine/submissions',protect,allow('student'),async(req,res,next)=>{
+ try{res.json({submissions:await Submission.find({studentId:req.user._id}).populate('assignmentId')})}catch(e){next(e)}
+});
 router.get('/:id/submissions',protect,allow('instructor','admin'),async(req,res,next)=>{
  try{
   const assignment=await Assignment.findById(req.params.id);if(!assignment)return res.status(404).json({message:'Assignment not found'});
@@ -53,20 +56,4 @@ router.put('/submissions/:submissionId/grade',protect,allow('instructor','admin'
   res.json({submission:sub});
  }catch(e){next(e)}
 });
-router.get('/mine/submissions',protect,allow('student'),async(req,res,next)=>{
- try{res.json({submissions:await Submission.find({studentId:req.user._id}).populate('assignmentId')})}catch(e){next(e)}
-});
 export default router;
-
-// Get logged-in student's own submissions
-router.get('/mine/submissions', protect, allow('student'), async (req, res, next) => {
-  try {
-    const submissions = await Submission.find({
-      studentId: req.user._id
-    }).sort({ createdAt: -1 });
-
-    res.json(submissions);
-  } catch (error) {
-    next(error);
-  }
-});
