@@ -6,5 +6,5 @@
     "start": "npm start --prefix server",
     "seed": "npm run seed --prefix server"
   },
-  "engines": { "node": ">=18" }
+  "engines": { "node": ">=20" }
 }
