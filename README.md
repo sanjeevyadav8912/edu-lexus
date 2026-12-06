@@ -3,7 +3,7 @@
 An original capstone starter application built with MongoDB, Express, React and Node.js.
 
 ## Requirements
-- Node.js 18+
+- Node.js 20+
 - MongoDB local instance or MongoDB Atlas
 - npm
 

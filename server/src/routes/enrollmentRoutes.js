@@ -16,7 +16,7 @@ router.post('/:courseId',protect,allow('student'),async(req,res,next)=>{
  }catch(e){next(e)}
 });
 router.get('/mine',protect,allow('student'),async(req,res,next)=>{
- try{res.json({enrollments:await Enrollment.find({studentId:req.user._id}).populate({path:'courseId',populate:{path:'instructorId',select:'name'}}).sort({updatedAt:-1})})}catch(e){next(e)}
+ try{const enrollments=await Enrollment.find({studentId:req.user._id}).populate({path:'courseId',populate:{path:'instructorId',select:'name'}}).sort({updatedAt:-1});res.json({enrollments:enrollments.filter(e=>e.courseId?.status==='published')})}catch(e){next(e)}
 });
 router.get('/course/:courseId',protect,allow('instructor','admin'),async(req,res,next)=>{
  try{

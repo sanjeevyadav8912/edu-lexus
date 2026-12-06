@@ -18,3 +18,13 @@ export const allow = (...roles) => (req, res, next) => {
   if (!roles.includes(req.user.role)) return res.status(403).json({ message: 'You do not have permission' });
   next();
 };
+export async function optionalAuth(req, _res, next) {
+  try {
+    const header = req.headers.authorization;
+    if (header?.startsWith('Bearer ')) {
+      const decoded = jwt.verify(header.split(' ')[1], process.env.JWT_SECRET);
+      req.user = await User.findById(decoded.id).select('-passwordHash');
+    }
+  } catch { req.user = null; }
+  next();
+}

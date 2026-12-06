@@ -8,7 +8,7 @@ const router=Router();
 router.post('/:lessonId/complete',protect,allow('student'),async(req,res,next)=>{
  try{
   const lesson=await Lesson.findById(req.params.lessonId);if(!lesson)return res.status(404).json({message:'Lesson not found'});
-  const section=await Section.findById(lesson.sectionId);
+  const section=await Section.findById(lesson.sectionId);if(!section)return res.status(404).json({message:'Section not found'});
   const enrollment=await Enrollment.findOne({studentId:req.user._id,courseId:section.courseId});
   if(!enrollment)return res.status(403).json({message:'Enrol in this course first'});
   if(!enrollment.completedLessons.some(id=>String(id)===String(lesson._id)))enrollment.completedLessons.push(lesson._id);
