@@ -22,7 +22,7 @@ router.get('/mine',protect,allow('instructor','admin'),async(req,res,next)=>{
 router.get('/:id',optionalAuth,async(req,res,next)=>{
  try{
   const course=await Course.findById(req.params.id).populate('instructorId','name profile');
-  const canManage=req.user&&(req.user.role==='admin'||String(course?.instructorId?._id)===String(req.user._id));
+  const canManage=req.user&&(req.user.role==='admin'||(req.user.role==='instructor'&&String(course?.instructorId?._id)===String(req.user._id)));
   if(!course || (course.status!=='published' && !canManage)) return res.status(404).json({message:'Course not found'});
   const sections=await Section.find({courseId:course._id}).sort({order:1});
   const sectionIds=sections.map(s=>s._id);
